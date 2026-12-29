@@ -1,0 +1,61 @@
+name: jobhunter-ai-private
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: jobhunter-ai:private
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ${PRIVATE_ENV_FILE:-.env.private}
+    environment:
+      DATABASE_URL: sqlite:///data/jobhunter.db
+      PUBLIC_DEPLOYMENT_ENABLED: "false"
+      AUTH_EXPOSE_RESET_TOKEN: "false"
+      JOBHUNTER_TASK_QUEUE_MODE: thread
+      JOBHUNTER_TASKS_INLINE: "false"
+      CRAIGSLIST_FLARESOLVERR_URL: http://flaresolverr:8191
+    depends_on:
+      - flaresolverr
+    ports:
+      - "${PRIVATE_BIND_ADDRESS:-127.0.0.1}:${PRIVATE_PORT:-8080}:8080"
+    volumes:
+      - jobhunter_data:/app/data
+      - jobhunter_outputs:/app/outputs
+      - jobhunter_uploads:/app/uploads
+      - ./models:/app/models:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/health', timeout=5).read()
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 30s
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr@sha256:139dfee1c6f89249c8d665d1333a42e8ec74ec0a86bc6bb1c8461e10d3a66a47
+    restart: unless-stopped
+    init: true
+    environment:
+      LOG_LEVEL: info
+      LOG_HTML: "false"
+      CAPTCHA_SOLVER: none
+    ports:
+      - "127.0.0.1:${FLARESOLVERR_PORT:-8191}:8191"
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  jobhunter_data:
+  jobhunter_outputs:
+  jobhunter_uploads:

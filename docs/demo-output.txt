@@ -1,0 +1,15 @@
+Rule threshold: 0.6 | Synthetic cases | No model inference
+A  CONTINUE  0.00  Service desk analyst
+    Review: Routine posting. Continuing to the next layer is not a safety verdict.
+B  FLAG      1.00  Remote assistant
+    - No company name provided
+    - Description suspiciously short (12 words)
+    - Asks for sensitive information: 'passport'
+    Review: A fee and a request for identity documents warrant human review.
+C  FLAG      0.80  Travel coordinator
+    - Description suspiciously short (10 words)
+    - Asks for sensitive information: 'passport'
+    Review: False positive by design. The rule recognizes a sensitive noun but misses the negation.
+D  CONTINUE  0.30  Service desk analyst
+    - Description suspiciously short (9 words)
+    Review: A brief listing alone is weak evidence. Request details before deciding.

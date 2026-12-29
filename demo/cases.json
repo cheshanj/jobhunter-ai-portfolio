@@ -1,0 +1,42 @@
+[
+  {
+    "id": "A",
+    "review": "Routine posting. Continuing to the next layer is not a safety verdict.",
+    "listing": {
+      "company": "Example Harbour Services",
+      "location": "Victoria, BC",
+      "title": "Service desk analyst",
+      "description": "Support a small team of library staff by handling incoming requests, recording the steps taken to resolve incidents and maintaining desktop equipment. The successful candidate will work with the systems administrator to schedule updates, write troubleshooting notes and improve the onboarding checklist. This is a permanent position with a regular weekday schedule and occasional weekend coverage."
+    }
+  },
+  {
+    "id": "B",
+    "review": "A fee and a request for identity documents warrant human review.",
+    "listing": {
+      "company": null,
+      "location": "Remote",
+      "title": "Remote assistant",
+      "description": "Send a passport copy and pay a registration fee before the interview."
+    }
+  },
+  {
+    "id": "C",
+    "review": "False positive by design. The rule recognizes a sensitive noun but misses the negation.",
+    "listing": {
+      "company": "Example Travel Office",
+      "location": "Kelowna, BC",
+      "title": "Travel coordinator",
+      "description": "Arrange staff travel. Never send your passport with your application."
+    }
+  },
+  {
+    "id": "D",
+    "review": "A brief listing alone is weak evidence. Request details before deciding.",
+    "listing": {
+      "company": "Example Harbour Services",
+      "location": "Victoria, BC",
+      "title": "Service desk analyst",
+      "description": "Respond to library staff support tickets and document fixes."
+    }
+  }
+]

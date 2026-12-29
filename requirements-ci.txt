@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# CI-only dependency vulnerability scanner. Keep separate from the runtime image.
+pip-audit>=2.9.0,<3

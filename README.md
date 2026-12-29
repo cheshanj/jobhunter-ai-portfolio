@@ -1,5 +1,7 @@
 # JobHunter AI
 
+[![QA](https://github.com/cheshanj/jobhunter-ai-portfolio/actions/workflows/qa.yml/badge.svg?branch=main)](https://github.com/cheshanj/jobhunter-ai-portfolio/actions/workflows/qa.yml)
+
 **Cheshan Panawaththe Widanelage** · [GitHub](https://github.com/cheshanj) · Python · FastAPI · React · TypeScript · SQLite
 
 I built JobHunter AI to answer two questions about a job posting. Does it fit the candidate, and is there a reason to be cautious? The app keeps relevance and scam screening separate. A strong skills match can still deserve a closer look.

@@ -85,7 +85,8 @@ def test_resume_import_accepts_file_older_than_retention(tmp_path, monkeypatch):
         assert captured["parsed"]["file_name"] == "old_resume.txt"
         assert captured["user_id"] == 1
         assert cleanup_users == [1]
-        assert "Privacy settings" in result.output
+        # Rich can wrap the retention note after a long upload path.
+        assert "Privacy settings" in " ".join(result.output.split())
     finally:
         # Clean up the stored copy created under the real uploads/ tree.
         if stored.get("path"):
